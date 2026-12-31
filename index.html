@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SCHULKAA - Catatan Uang</title>
+<style>
+*{box-sizing:border-box;font-family:Arial, sans-serif}
+body{
+  margin:0; padding:15px; padding-bottom:120px;
+  background-color:#F3F0FF;
+  background-image: linear-gradient(#E5DEFF 1px, transparent 1px), linear-gradient(90deg, #E5DEFF 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+.badge{
+  display:inline-block; background:#FFE600; border:3px solid #000;
+  border-radius:30px; padding:6px 14px; font-weight:900; font-size:12px;
+  box-shadow:4px 4px 0 #000;
+}
+.card{
+  background:#fff; border:3px solid #000; border-radius:20px;
+  padding:16px; margin-top:16px; box-shadow:6px 6px 0 #000;
+}
+.card-kuning{background:#FFE600}
+h1{font-size:38px; line-height:.95; margin:18px 0 8px; font-weight:900; letter-spacing:-1px}
+h1 span{
+  display:inline-block; background:#fff; border:3px solid #000;
+  color:#C86A2E; padding:2px 12px; border-radius:12px;
+  transform:rotate(-2deg); box-shadow:4px 4px 0 #000;
+}
+.saldo{font-size:36px; font-weight:900}
+.hijau{color:#16a34a}.merah{color:#ef4444}
+.row{display:flex; gap:10px}
+button{
+  flex:1; padding:14px; border:3px solid #000; border-radius:30px;
+  font-weight:900; cursor:pointer; box-shadow:4px 4px 0 #000; font-size:14px;
+}
+button:active{transform:translate(2px,2px); box-shadow:2px 2px 0 #000}
+.masuk{background:#FFE600; color:#000}
+.keluar{background:#000; color:#fff}
+.produk{
+  padding:10px 14px; background:#fff; border:3px solid #000;
+  border-radius:20px; font-weight:900; font-size:13px; margin:6px 4px 0 0;
+  cursor:pointer; box-shadow:3px 3px 0 #000;
+}
+input{
+  width:100%; padding:13px; border:3px solid #000; border-radius:14px;
+  margin-top:10px; font-weight:700; outline:none;
+}
+.item{display:flex; justify-content:space-between; align-items:center; padding:11px 0; border-bottom:2px dashed #ddd; font-size:14px; font-weight:700}
+.del{background:none; border:none; box-shadow:none; color:#999; font-size:20px; padding:0; flex:0}
+.nav{
+  position:fixed; bottom:12px; left:12px; right:12px;
+  background:#fff; border:3px solid #000; border-radius:30px;
+  display:flex; padding:6px; box-shadow:5px 5px 0 #000;
+}
+.nav div{flex:1; text-align:center; padding:10px; border-radius:20px; font-weight:900; font-size:13px}
+.nav .aktif{background:#FFE600; border:2px solid #000}
+iframe{border:0; border-radius:14px; width:100%; height:150px; border:3px solid #000;}
+.musik-btn{
+  position:fixed; top:12px; right:12px; z-index:99;
+  background:#FFE600; border:3px solid #000; border-radius:50%;
+  width:52px; height:52px; font-size:22px; box-shadow:4px 4px 0 #000;
+}
+</style>
+</head>
+<body>
+
+<button class="musik-btn" onclick="document.getElementById('musik').scrollIntoView({behavior:'smooth'})">🎵</button>
+
+<span class="badge">• CATATAN UANG • LIVE 🔴</span>
+
+<h1>SCHULKAA<br><span>CATATAN</span><br>UANG STORE</h1>
+<p style="font-weight:700; color:#444; margin:0">Catat jualan sambil dengerin musik, biar ga polos! 🗿</p>
+
+<div class="card card-kuning">
+  <div style="font-weight:900">💰 SALDO HARI INI</div>
+  <div class="saldo" id="saldo">Rp 0</div>
+  <div id="info" style="font-weight:800">Pemasukan: Rp 0 | Pengeluaran: Rp 0</div>
+</div>
+
+<!-- MUSIK -->
+<div class="card" id="musik" style="background:#000; color:#fff">
+  <b style="font-size:18px">🎵 NOW PLAYING - SCHULKAA VIBES</b>
+  <p style="margin:6px 0 10px; font-weight:700; color:#FFE600">CRY - Album • Pencet Play di bawah 👇</p>
+  <iframe allow="autoplay *; encrypted-media *;" frameborder="0" height="150" style="width:100%; overflow:hidden; border-radius:14px; background:#fff" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" src="https://embed.music.apple.com/us/album/cry/1476598231"></iframe>
+  <a href="https://music.apple.com/us/album/cry/1476598231" target="_blank" style="display:block; text-align:center; background:#FFE600; color:#000; font-weight:900; padding:12px; border-radius:30px; margin-top:10px; text-decoration:none; border:3px solid #fff">BUKA DI APPLE MUSIC ↗</a>
+</div>
+
+<div class="card">
+  <b style="font-size:18px">🛒 PENCET CEPAT JUALAN</b><br>
+  <button class="produk" onclick="cepat('Jual Hoodie',150000)">Hoodie 150k</button>
+  <button class="produk" onclick="cepat('Jual Celana Cargo',120000)">Celana 120k</button>
+  <button class="produk" onclick="cepat('Jual Tas',85000)">Tas 85k</button>
+  <button class="produk" onclick="cepat('Jual Kaos',75000)">Kaos 75k</button>
+</div>
+
+<div class="card">
+  <b style="font-size:18px">✍️ TAMBAH MANUAL</b>
+  <input id="nama" placeholder="Contoh: Jual Hoodie / Beli Plastik">
+  <input id="nominal" type="number" placeholder="Nominal Rp">
+  <div class="row" style="margin-top:12px">
+    <button class="masuk" onclick="tambah('masuk')">+ MASUK</button>
+    <button class="keluar" onclick="tambah('keluar')">- KELUAR</button>
+  </div>
+</div>
+
+<div class="card">
+  <b style="font-size:18px">📋 RIWAYAT</b>
+  <div id="list"></div>
+  <button style="background:#000; color:#fff; margin-top:12px" onclick="hapusSemua()">Hapus Semua</button>
+</div>
+
+<div class="nav"><div class="aktif">🏠 HOME</div><div>🎵 CRY</div><div>⚡ Netlify</div></div>
+
+<script>
+let data = JSON.parse(localStorage.getItem('schulkaa') || '[]');
+function format(n){return 'Rp '+n.toLocaleString('id-ID')}
+function render(){
+  let masuk=0, keluar=0;
+  data.forEach(d=>{ if(d.tipe=='masuk') masuk+=d.nominal; else keluar+=d.nominal });
+  document.getElementById('saldo').innerText = format(masuk-keluar);
+  document.getElementById('info').innerText = `Pemasukan: ${format(masuk)} | Pengeluaran: ${format(keluar)}`;
+  document.getElementById('list').innerHTML = data.map((d,i)=>`
+    <div class="item"><span>${d.nama}<br><small style="color:#888">${d.tanggal}</small></span>
+    <span class="${d.tipe=='masuk'?'hijau':'merah'}">${d.tipe=='masuk'?'+':'-'} ${format(d.nominal)}</span>
+    <button class="del" onclick="hapus(${i})">x</button></div>`).reverse().join('') || 'Belum ada catatan';
+}
+function tambah(tipe){
+  let nama=document.getElementById('nama').value;
+  let nominal=parseInt(document.getElementById('nominal').value);
+  if(!nama||!nominal) return alert('Isi nama & nominal dulu!');
+  data.push({nama,nominal,tipe,tanggal:new Date().toLocaleString('id-ID')});
+  localStorage.setItem('schulkaa',JSON.stringify(data));
+  document.getElementById('nama').value=''; document.getElementById('nominal').value='';
+  render();
+}
+function cepat(nama,nominal){
+  data.push({nama,nominal,tipe:'masuk',tanggal:new Date().toLocaleString('id-ID')});
+  localStorage.setItem('schulkaa',JSON.stringify(data)); render();
+}
+function hapus(i){ data.splice(data.length-1-i,1); localStorage.setItem('schulkaa',JSON.stringify(data)); render(); }
+function hapusSemua(){ if(confirm('Hapus semua?')){ data=[]; localStorage.removeItem('schulkaa'); render(); } }
+render();
+</script>
+</body>
+</html>
